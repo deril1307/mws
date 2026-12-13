@@ -113,7 +113,7 @@
       const formData = new FormData(loginForm);
       const csrfToken = document.querySelector('input[name="csrf_token"]').value;
 
-      fetch("{{ url_for('login_customer') }}", {
+      fetch("{{ url_for('auth.login_customer') }}", {
         method: "POST",
         headers: {
           "X-CSRFToken": csrfToken,

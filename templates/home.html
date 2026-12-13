@@ -16,7 +16,7 @@
         <a href="#home" class="text-white hover:text-blue-300 px-3 py-2 text-sm font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-offset-2 rounded-md">Home</a>
         <a href="#dashboard-preview" class="text-white hover:text-blue-300 px-3 py-2 text-sm font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-offset-2 rounded-md">Dashboard</a>
         <a
-          href="{{ url_for('login') }}"
+          href="{{ url_for('auth.login') }}"
           class="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-xl hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-offset-2 transition-colors duration-200"
           >Login</a
         >
@@ -59,7 +59,7 @@
       <div class="px-2 pt-2 pb-3 space-y-1 bg-black/50 backdrop-blur-md border-t border-white/20">
         <a href="#home" @click="isOpen = false" class="block px-3 py-2 text-base font-medium text-white hover:text-blue-300 hover:bg-white/10 rounded-md transition-colors duration-200">Home</a>
         <a href="#dashboard-preview" @click="isOpen = false" class="block px-3 py-2 text-base font-medium text-white hover:text-blue-300 hover:bg-white/10 rounded-md transition-colors duration-200">Dashboard</a>
-        <a href="{{ url_for('login') }}" @click="isOpen = false" class="block w-full mt-4 px-4 py-2 bg-blue-600 text-white text-center font-medium rounded-xl hover:bg-blue-700 transition-colors duration-200">Login</a>
+        <a href="{{ url_for('auth.login') }}" @click="isOpen = false" class="block w-full mt-4 px-4 py-2 bg-blue-600 text-white text-center font-medium rounded-xl hover:bg-blue-700 transition-colors duration-200">Login</a>
       </div>
     </div>
   </div>
@@ -78,7 +78,7 @@
         <p class="text-xl md:text-2xl text-blue-100 mb-8 max-w-3xl mx-auto leading-relaxed"></p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
           <a
-            href="{{ url_for('login') }}"
+            href="{{ url_for('auth.login') }}"
             class="inline-flex items-center px-8 py-4 bg-blue-600 text-white text-lg font-semibold rounded-xl hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-offset-2 focus:ring-offset-transparent transition-all duration-200 shadow-lg hover:shadow-xl group"
           >
             Login
@@ -139,7 +139,7 @@
     async function loadDashboardPreview() {
       try {
         // 1. Panggil route /dashboard-preview Anda
-        const response = await fetch("{{ url_for('dashboard_preview') }}");
+        const response = await fetch("{{ url_for('main.dashboard_preview') }}");
 
         if (!response.ok) {
           throw new Error(`Gagal memuat pratinjau: ${response.statusText}`);

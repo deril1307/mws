@@ -117,7 +117,7 @@
     </div>
     <div id="popup-notification-list" class="max-h-80 overflow-y-auto p-2">
       {% if notifications and notifications|length > 0 %} {% for task in notifications %}
-      <a href="{{ url_for('mws_detail', part_id=task.part_id) }}" class="block p-3 hover:bg-gray-100 rounded-lg mb-1 transition-colors duration-150">
+      <a href="{{ url_for('mws.mws_detail', part_id=task.part_id) }}" class="block p-3 hover:bg-gray-100 rounded-lg mb-1 transition-colors duration-150">
         <div class="flex items-start">
           <div
             class="flex-shrink-0 h-10 w-10 rounded-full flex items-center justify-center mr-3 {% if task.status == 'in_progress' %}bg-green-100 text-green-600{% elif task.status == 'pending' %}bg-yellow-100 text-yellow-600{% else %}bg-gray-100 text-gray-500{% endif %}"
@@ -186,7 +186,7 @@
         }
 
         confirmButton.addEventListener("click", () => {
-            window.location.href = "{{ url_for('logout') }}";
+            window.location.href = "{{ url_for('auth.logout') }}";
         });
     }
 

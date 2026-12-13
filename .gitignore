@@ -26,3 +26,9 @@ vercel.json
 # File Sertifikat Spesifik
 # Mengabaikan file sertifikat CA yang berada di dalam folder bertingkat.
 certs/data/ca.pem
+
+# Folder & file QA / testing lokal
+/qa_postman/
+/quality_assurance/
+/tests/
+/requirements-qa.txt

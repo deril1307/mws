@@ -35,7 +35,7 @@
 
         <div id="flash-container" class="mb-4"></div>
 
-        <form id="login-form" method="POST" class="space-y-5" data-login-url="{{ url_for('login') }}">
+        <form id="login-form" method="POST" class="space-y-5" data-login-url="{{ url_for('auth.login') }}">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
           <div class="space-y-2">
             <label for="nik" class="block text-sm font-medium text-gray-700">NIK</label>
@@ -88,7 +88,7 @@
     </div>
 
     <div class="text-center mt-6">
-      <a href="{{ url_for('login_customer') }}" class="inline-flex items-center text-sm font-medium text-blue-700 hover:text-indigo-800 hover:underline transition-colors duration-200">
+      <a href="{{ url_for('auth.login_customer') }}" class="inline-flex items-center text-sm font-medium text-blue-700 hover:text-indigo-800 hover:underline transition-colors duration-200">
         <i class="fas fa-user-tie mr-2"></i>
         Login sebagai Customer
       </a>

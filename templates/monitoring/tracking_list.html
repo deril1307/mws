@@ -31,7 +31,7 @@
             <input type="text" placeholder="Cari customer..." class="w-full px-2 py-1 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500" />
           </div>
           <div id="customer-filter-list" class="py-1 h-48 overflow-y-auto">
-            {% for customer in all_customers | sort %}
+            {% for customer in (all_customers or []) | sort %}
             <label class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer">
               <input type="checkbox" class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500" value="{{ customer }}" data-filter-type="customer" />
               <span class="ml-3">{{ customer }}</span>
@@ -56,7 +56,7 @@
             <input type="text" placeholder="Cari shop area..." class="w-full px-2 py-1 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500" />
           </div>
           <div id="shop-area-filter-list" class="py-1 h-48 overflow-y-auto">
-            {% for area in all_shop_areas | sort %}
+            {% for area in (all_shop_areas or []) | sort %}
             <label class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer">
               <input type="checkbox" class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500" value="{{ area }}" data-filter-type="shop-area" />
               <span class="ml-3">{{ area }}</span>
@@ -204,7 +204,7 @@
             <input type="text" placeholder="Cari customer..." class="w-full px-2 py-1 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500" />
           </div>
           <div id="customer-filter-list" class="py-1 h-48 overflow-y-auto">
-            {% for customer in all_customers | sort %}
+            {% for customer in (all_customers or []) | sort %}
             <label class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer">
               <input type="checkbox" class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500" value="{{ customer }}" data-filter-type="customer" />
               <span class="ml-3">{{ customer }}</span>
@@ -229,7 +229,7 @@
             <input type="text" placeholder="Cari shop area..." class="w-full px-2 py-1 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500" />
           </div>
           <div id="shop-area-filter-list" class="py-1 h-48 overflow-y-auto">
-            {% for area in all_shop_areas | sort %}
+            {% for area in (all_shop_areas or []) | sort %}
             <label class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer">
               <input type="checkbox" class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500" value="{{ area }}" data-filter-type="shop-area" />
               <span class="ml-3">{{ area }}</span>

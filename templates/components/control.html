@@ -19,7 +19,7 @@
         <div class="flex flex-col sm:flex-row justify-between items-center border-b pb-3 mb-4 gap-4">
           <h3 class="text-xl font-semibold text-gray-800">Detail Control</h3>
           <div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
-            <form method="GET" action="{{ url_for('control_page') }}" class="relative w-full sm:w-64">
+            <form method="GET" action="{{ url_for('strep_control.control_page') }}" class="relative w-full sm:w-64">
               <input type="text" name="q" value="{{ search_query or '' }}" class="w-full pl-10 pr-4 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Cari IWO, Part Name, S/N..." />
               <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <i class="fas fa-search text-gray-400"></i>
@@ -119,14 +119,14 @@
           <span class="text-sm text-gray-700"> Menampilkan <strong>{{ pagination.items|length }}</strong> dari {{ pagination.total }}Halaman {{ pagination.page }}dari <strong>{{ pagination.pages }}</strong>. </span>
           <div class="flex items-center space-x-1">
             <a
-              href="{{ url_for('control_page', page=pagination.prev_num, q=search_query) if pagination.has_prev else '#' }}"
+              href="{{ url_for('strep_control.control_page', page=pagination.prev_num, q=search_query) if pagination.has_prev else '#' }}"
               class="px-3 py-1 rounded-md text-sm font-medium {{ 'bg-white text-gray-700 hover:bg-gray-100' if pagination.has_prev else 'bg-gray-200 text-gray-400 cursor-not-allowed' }}"
             >
               « Prev
             </a>
 
             {% for p in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %} {% if p %}
-            <a href="{{ url_for('control_page', page=p, q=search_query) }}" class="px-3 py-1 rounded-md text-sm font-medium {{ 'bg-blue-600 text-white' if p == pagination.page else 'bg-white text-gray-700 hover:bg-gray-100' }}">
+            <a href="{{ url_for('strep_control.control_page', page=p, q=search_query) }}" class="px-3 py-1 rounded-md text-sm font-medium {{ 'bg-blue-600 text-white' if p == pagination.page else 'bg-white text-gray-700 hover:bg-gray-100' }}">
               {{ p }}
             </a>
             {% else %}
@@ -134,7 +134,7 @@
             {% endif %} {% endfor %}
 
             <a
-              href="{{ url_for('control_page', page=pagination.next_num, q=search_query) if pagination.has_next else '#' }}"
+              href="{{ url_for('strep_control.control_page', page=pagination.next_num, q=search_query) if pagination.has_next else '#' }}"
               class="px-3 py-1 rounded-md text-sm font-medium {{ 'bg-white text-gray-700 hover:bg-gray-100' if pagination.has_next else 'bg-gray-200 text-gray-400 cursor-not-allowed' }}"
             >
               Next »
@@ -202,7 +202,7 @@
       cancelButton.addEventListener("click", hideLogoutModal);
       closeButton.addEventListener("click", hideLogoutModal);
       confirmButton.addEventListener("click", () => {
-        window.location.href = "{{ url_for('logout') }}";
+        window.location.href = "{{ url_for('auth.logout') }}";
       });
     }
 
@@ -318,7 +318,7 @@
         <div class="flex flex-col sm:flex-row justify-between items-center border-b pb-3 mb-4 gap-4">
           <h3 class="text-xl font-semibold text-gray-800">Detail Control</h3>
           <div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
-            <form method="GET" action="{{ url_for('control_page') }}" class="relative w-full sm:w-64">
+            <form method="GET" action="{{ url_for('strep_control.control_page') }}" class="relative w-full sm:w-64">
               <input type="text" name="q" value="{{ search_query or '' }}" class="w-full pl-10 pr-4 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Cari IWO, Part Name, S/N..." />
               <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <i class="fas fa-search text-gray-400"></i>
@@ -454,14 +454,14 @@
           <span class="text-sm text-gray-700"> Menampilkan <strong>{{ pagination.items|length }}</strong> dari {{ pagination.total }}Halaman {{ pagination.page }}dari <strong>{{ pagination.pages }}</strong>. </span>
           <div class="flex items-center space-x-1">
             <a
-              href="{{ url_for('control_page', page=pagination.prev_num, q=search_query) if pagination.has_prev else '#' }}"
+              href="{{ url_for('strep_control.control_page', page=pagination.prev_num, q=search_query) if pagination.has_prev else '#' }}"
               class="px-3 py-1 rounded-md text-sm font-medium {{ 'bg-white text-gray-700 hover:bg-gray-100' if pagination.has_prev else 'bg-gray-200 text-gray-400 cursor-not-allowed' }}"
             >
               « Prev
             </a>
 
             {% for p in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %} {% if p %}
-            <a href="{{ url_for('control_page', page=p, q=search_query) }}" class="px-3 py-1 rounded-md text-sm font-medium {{ 'bg-blue-600 text-white' if p == pagination.page else 'bg-white text-gray-700 hover:bg-gray-100' }}">
+            <a href="{{ url_for('strep_control.control_page', page=p, q=search_query) }}" class="px-3 py-1 rounded-md text-sm font-medium {{ 'bg-blue-600 text-white' if p == pagination.page else 'bg-white text-gray-700 hover:bg-gray-100' }}">
               {{ p }}
             </a>
             {% else %}
@@ -469,7 +469,7 @@
             {% endif %} {% endfor %}
 
             <a
-              href="{{ url_for('control_page', page=pagination.next_num, q=search_query) if pagination.has_next else '#' }}"
+              href="{{ url_for('strep_control.control_page', page=pagination.next_num, q=search_query) if pagination.has_next else '#' }}"
               class="px-3 py-1 rounded-md text-sm font-medium {{ 'bg-white text-gray-700 hover:bg-gray-100' if pagination.has_next else 'bg-gray-200 text-gray-400 cursor-not-allowed' }}"
             >
               Next »
@@ -537,7 +537,7 @@
       cancelButton.addEventListener("click", hideLogoutModal);
       closeButton.addEventListener("click", hideLogoutModal);
       confirmButton.addEventListener("click", () => {
-        window.location.href = "{{ url_for('logout') }}";
+        window.location.href = "{{ url_for('auth.logout') }}";
       });
     }
 

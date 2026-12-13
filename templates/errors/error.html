@@ -29,7 +29,7 @@
     <p class="text-gray-600 my-6">{{ error_message }}</p>
 
     <a
-      href="{{ url_for('dashboard') or url_for('login') }}"
+      href="{{ url_for('dashboard.dashboard') or url_for('auth.login') }}"
       class="inline-flex items-center justify-center px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105"
     >
       <i class="fas fa-arrow-left mr-2"></i>

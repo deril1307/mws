@@ -527,7 +527,7 @@
         modal.classList.remove("hidden");
       });
       closeTriggers.forEach((el) => el.addEventListener("click", () => modal.classList.add("hidden")));
-      qs("#logout-modal-confirm-button").addEventListener("click", () => (window.location.href = "{{ url_for('logout') }}"));
+      qs("#logout-modal-confirm-button").addEventListener("click", () => (window.location.href = "{{ url_for('auth.logout') }}"));
     }
 
     document.addEventListener("DOMContentLoaded", () => {
